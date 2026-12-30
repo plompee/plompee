@@ -1,0 +1,50 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=site.css><style>body{margin:0;background:#020303}#c{position:static;display:block}</style><canvas id=c></canvas>
+<script type=module>
+import { T, V, add, chip, processor, board, copper, bundle, paint, pane, print, rubik, glow, ease } from "./js/parts.js?v=39";
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const Q=new URLSearchParams(location.search), W=+Q.get('w'), H=+Q.get('h'), S=+Q.get('s')||1, tall=W/H<1.3;
+const c=document.getElementById('c');
+await Promise.all(["600 40px 'JetBrains Mono'","700 40px Rubik","500 40px Rubik"].map(f=>document.fonts.load(f,"A")));
+const gl=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.2;gl.setPixelRatio(S);gl.setSize(W,H);
+const cam=new T.PerspectiveCamera(tall?40:30,W/H,.5,200),scene=new T.Scene(),BG=0x020303;
+scene.background=new T.Color(BG);scene.environment=new T.PMREMGenerator(gl).fromScene(new T.RoomEnvironment(),.04).texture;scene.environmentIntensity=.3;
+const sun=new T.DirectionalLight(0xfff1d6,1.35),lamp=new T.PointLight(0xffc27a,110,22);scene.add(sun,sun.target,lamp);sun.position.set(-8,14,6);
+const N=[
+ {n:"USEDTO",s:"what a change broke",x:-7.5,z:-2.45,i:"M4 9h16M4 15h16M16 4L8 20",t:"used to be 0.9, now 0.0"},
+ {n:"GLASSBOX",s:"inside a transformer",x:7.5,z:-2.45,i:"M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5",t:"copies 96% of patterns"},
+ {n:"SMALLWORLD",s:"vector search",x:-7.5,z:2.45,i:"M5 6l7 4 7-5M12 10l-4 9M12 10l7 7M6.500 6a1.500 1.500 0 1 1-3 0 1.500 1.500 0 0 1 3 0M20.500 5a1.500 1.500 0 1 1-3 0 1.500 1.500 0 0 1 3 0M9.500 19a1.500 1.500 0 1 1-3 0 1.500 1.500 0 0 1 3 0M20.500 17a1.500 1.500 0 1 1-3 0 1.500 1.500 0 0 1 3 0",t:"finds it checking 3%"},
+ {n:"HIJACK BENCH",s:"attacks on AI agents",x:7.5,z:2.45,i:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM12 8v5M12 16v.100",t:"one check stops 60 of 60"},
+ {n:"JACK",s:"answers the phone",x:0,z:-7.4,i:"M6 3h3l2 5-2.500 1.500a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3",o:1},
+ {n:"HANDBOOK",s:"answers with sources",x:-7.5,z:-7.4,i:"M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7",o:1},
+ {n:"NEXA",s:"runs a business",x:7.5,z:-7.4,i:"M4 20V10M10 20V4M16 20v-8M22 20H2",o:1},
+ {n:"INBOX",s:"sorts the email",x:-7.5,z:7.4,i:"M3 5h18v14H3zM3 6l9 7 9-7",o:1},
+ {n:"NEURAL NET",s:"learns as you watch",x:0,z:7.4,i:"M5 6l14 6M5 18l14-6M5 12h14",o:1},
+ {n:"PATHFINDING",s:"four searches race",x:7.5,z:7.4,i:"M5 19V9h9V5h6M16 2l4 3-4 3",o:1}];
+const face=(p,mode)=>paint(1200,780,(q,w,h)=>{q.scale(2,2);w=600;h=390;const ink=mode===2?"#120c02":mode?"#f4efe2":"#8d958d";q.fillStyle=mode===2?"#ffbe55":mode?"#171b18":"#0a0d0c";q.fillRect(0,0,w,h);
+ q.save();q.translate(38,38);q.scale(6.4,6.4);q.lineWidth=1.9;q.lineCap=q.lineJoin="round";q.strokeStyle=mode===1?"#ffbe55":ink;q.stroke(new Path2D(p.i));q.restore();q.fillStyle=ink;let f=98;q.font=rubik(f);while(q.measureText(p.n).width>w-72)q.font=rubik(--f);q.fillText(p.n,38,296);f=48;q.font=rubik(f,500);while(q.measureText(p.s).width>w-72)q.font=rubik(--f,500);q.fillText(p.s,39,354)});
+if(tall){const at=[[-3.05,-5.9],[3.05,-5.9],[-3.05,5.6],[3.05,5.6]];N.length=4;N.forEach((p,i)=>{[p.x,p.z]=at[i]})}
+board(scene,60,-44,34,[[0,0,5,7],...N.map(p=>[p.x,p.z,3,2.1])]);
+const cpu=processor(scene);cpu.c.scale.setScalar(.56);
+const parts=N.map(p=>{const g=chip(scene,p.x,p.z,5,3.3),maps=[0,1,2].map(m=>face(p,m)),top=add(g,pane(4.7,3.05,.24),glow(0xffffff,{map:maps[p.o?0:1]}),0,.575,0);top.rotation.x=-Math.PI/2;
+ const s=Math.sign(p.x),t=Math.sign(p.z),far=Math.abs(p.z)>5;const line=tall?[[s*3.05,t*4.4],[s*3.05,t*3.95],[s*1.6,t*3.25],[s*1.6,t*2.7]]:!s?[[0,t*5.75],[0,t*2.7]]:far?[[s*5,t*6.7],[s*4.1,t*6.7],[s*2.05,t*4.6],[s*2.05,t*2.7]]:[[s*5,t*2.45],[s*4.1,t*2.45],[s*3.2,t*1.55],[s*2.7,t*1.55]];
+ const w=copper(bundle(line,5,.2),.1);scene.add(w);let l=null;if(p.t){l=print(p.t,tall?.5:.56,"#120c02",{back:"#ffd27a",font:rubik,up:true});l.rotation.x=-.72;l.renderOrder=9;l.material.depthTest=false;l.visible=false;scene.add(l)}
+ return{p,g,top,maps,w,l}});
+// focus, angle, height, distance
+const [F,A,E,D]=tall?[V(0,0,-.3),0,1.3,+Q.get("d")||23.4]:[V(0,0,.25),+Q.get('a')||-.1,+Q.get('e')||.98,+Q.get('d')||21];
+cam.position.set(F.x+Math.sin(A)*Math.cos(E)*D,F.y+Math.sin(E)*D,F.z+Math.cos(A)*Math.cos(E)*D);cam.lookAt(F);scene.fog=new T.Fog(BG,D+3,D+30);
+const STEP=2.5,L=STEP*4;
+const order=[0,1,3,2];
+window.L=L;
+window.draw=(t)=>{t=((t%L)+L)%L;
+ const pulse=(x,a,b,r=.35)=>ease((x-a)/r)*(1-ease((x-b)/r));
+ let lx=0,lz=0,sum=.0001;
+ parts.forEach((o,i)=>{const at=order.indexOf(i);let on=0,head=-9;if(at>=0){let u=t-at*STEP;if(u>L/2+1)u-=L;if(u<-L/2)u+=L; // time since its turn
+   if(u>-.05&&u<.6)head=1-ease(u/.6);            // current: from the processor to the chip
+   on=pulse(u,.5,2.35);
+   if(u>2.3&&u<2.9)head=ease((u-2.3)/.6);}
+  const m=o.p.o?0:on>.5?2:1;o.top.material.map=o.maps[m];o.g.position.y=on*.7;o.w.u.lit.value=o.p.o?.02:.22+on*.75;o.w.u.head.value=head;
+  if(o.l){o.l.visible=on>.02;o.l.scale.setScalar(Math.max(.02,on));o.l.material.opacity=clamp(on*1.5);const half=o.l.userData.w/2,room=(tall?6.1:11)-half;o.l.position.set(clamp(o.p.x,-room,room),1.2+on*.7,o.p.z-1.75)}
+  lx+=on*o.p.x;lz+=on*o.p.z;sum+=on});
+ lamp.position.set(lx*.62,5,lz*.6+2.6);gl.render(scene,cam)};
+draw(+Q.get('t')||0);window.ready=1;
+</script>

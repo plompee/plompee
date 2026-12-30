@@ -1,99 +1,74 @@
-<p align="center">
-  <img src="./fire_profile.svg" alt="Dima Livak, CS & AI student building AI receptionists" width="100%"/>
-</p>
+<a href="https://plompee.github.io/">
+  <picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/plompee/plompee/main/art/hero-phone.webp">
+    <img src="https://raw.githubusercontent.com/plompee/plompee/main/art/hero.webp" width="100%" alt="A black motherboard. The processor in the middle says Dima Livak, and gold wires connect it to four chips: usedto, Glassbox, Smallworld and Hijack Bench.">
+  </picture>
+</a>
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&pause=1200&color=FF8C00&center=true&vCenter=true&width=700&lines=I+build+AI+that+answers+calls+%F0%9F%93%9E;...and+replies+to+emails+%E2%9C%89%EF%B8%8F;so+businesses+never+miss+a+client+%F0%9F%94%A5" alt="typing"/>
-</p>
+# Hi, I'm Dima
 
-<p align="center">
-  <a href="https://plompee.github.io"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-plompee.github.io-0b0605?style=for-the-badge&logo=googlechrome&logoColor=ff8c00&labelColor=1a0d08"></a>
-  <a href="https://plompee.github.io/jack/"><img alt="Live demo" src="https://img.shields.io/badge/%F0%9F%94%A5%20Talk%20to%20my%20AI%20receptionist-ff3d00?style=for-the-badge&labelColor=1a0d08"></a>
-  <a href="https://www.linkedin.com/in/dmytro-livak-307b40287"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Dmytro%20Livak-ff8c00?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=1a0d08"></a>
-  <a href="mailto:dimalivakd@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-dimalivakd%40gmail.com-ffb300?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1a0d08"></a>
-</p>
+I'm a second-year Computer Science and AI student at the University of Kent, originally from Ukraine. I take things that look like magic, build a small version by hand and measure what it really does.
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:ff3d00,50:ffb300,100:ff3d00&height=3" width="100%"/>
+**I'm looking for a 12-month placement in AI or software engineering, 2027/28.**
 
-### 🔥 About me
+**[Portfolio](https://plompee.github.io/)** &nbsp;·&nbsp; **[CV](https://plompee.github.io/Dima_Livak_CV.pdf)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/dmytro-livak-307b40287)** &nbsp;·&nbsp; **[Email](mailto:dimalivakd@gmail.com)**
 
-- 🎓 **BSc Computer Science &amp; AI**, University of Kent, going into Year 2 with an integrated Year in Industry.
-- 💼 **AI Automation Assistant at Apex27** (01/2024 – 07/2025), a UK real-estate software company. I helped roll out AI that drafts replies to client enquiries and an AI call-answering system that triages calls, books meetings and forwards messages.
-- 🛠️ I like shipping things people can actually try: most projects below have a **live demo you can open in the browser**, with no setup.
-- 🌍 I speak Ukrainian, English, Russian and Polish, and my AI products do too.
+## Newest projects
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:ff3d00,50:ffb300,100:ff3d00&height=3" width="100%"/>
+<a href="https://plompee.github.io/usedto/">
+  <picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/plompee/plompee/main/art/usedto-phone.webp">
+    <img src="https://raw.githubusercontent.com/plompee/plompee/main/art/usedto.webp" width="100%" alt="usedto: git diff shows changed lines, usedto shows that refund(1.0, 30) used to return 0.9 and now returns 0.0.">
+  </picture>
+</a>
 
-### 🔥 Featured projects
+It runs the old and the new version of every Python function you changed on the same inputs, and shows the smallest call that now gives a different answer. I tried it on 50 real updates of 25 well-known packages.<br>
+**[Try it in the browser](https://plompee.github.io/usedto/)** &nbsp;·&nbsp; [Code](https://github.com/plompee/usedto) &nbsp;·&nbsp; [PyPI](https://pypi.org/project/usedto/)
 
-<table>
-<tr>
-<td width="50%" valign="top">
+<a href="https://plompee.github.io/projects/glassbox/">
+  <picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/plompee/plompee/main/art/glassbox-phone.webp">
+    <img src="https://raw.githubusercontent.com/plompee/plompee/main/art/glassbox.webp" width="100%" alt="Glassbox Transformer: the model looks back to the earlier copy of a letter and repeats what followed it. One layer gets 21 percent right, two layers 96 percent.">
+  </picture>
+</a>
 
-#### 📞 AI Receptionist — Jack
-A voice receptionist that answers like a real person: checks the diary, books, moves and cancels appointments, takes messages and answers questions in English, Ukrainian and Polish. Bookings go straight into Google Calendar, and the booking rules are enforced in code, so callers can't talk it out of them.
+Switch parts of the model off, drag through its training and watch the moment it learns the trick. Trained in PyTorch, runs live on the page.<br>
+**[Take it apart](https://plompee.github.io/projects/glassbox/)** &nbsp;·&nbsp; [Code](https://github.com/plompee/glassbox-transformer)
 
-**Stack:** Vapi · Claude Haiku · tool calling · Google Apps Script · Google Calendar
+<a href="https://plompee.github.io/projects/smallworld/">
+  <picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/plompee/plompee/main/art/smallworld-phone.webp">
+    <img src="https://raw.githubusercontent.com/plompee/plompee/main/art/smallworld.webp" width="100%" alt="Smallworld: a search for the word violin hops across a map of 2,400 words and looks at only 192 of them to find fiddle, cello and flute.">
+  </picture>
+</a>
 
-**[▶ Talk to Jack live](https://plompee.github.io/jack/)** · [earlier version (Node.js)](https://github.com/plompee/ai-receptionist)
+The method behind many vector databases, written in TypeScript with no dependencies. On 19,500 words it finds 98.7% of the true neighbours and compares 3% of the vectors.<br>
+**[Search the map](https://plompee.github.io/projects/smallworld/)** &nbsp;·&nbsp; [Code](https://github.com/plompee/smallworld)
 
-</td>
-<td width="50%" valign="top">
+<a href="https://plompee.github.io/projects/hijack/">
+  <picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/plompee/plompee/main/art/hijack-phone.webp">
+    <img src="https://raw.githubusercontent.com/plompee/plompee/main/art/hijack.webp" width="100%" alt="Hijack Bench, 60 attacks per defence on Qwen3 4B: 40 got through with no defence, 41 with a warning in the prompt, 16 with untrusted words marked and 0 with a check in code.">
+  </picture>
+</a>
 
-#### ✉️ AI Inbox Assistant
-The email half of an AI front desk. Sorts every email (bookings, complaints, invoices, spam), pulls out names, dates and amounts, flags what needs a person, including phishing that tries to give it orders, and drafts replies in the sender's language for a human to approve.
+Telling the model to be careful changed almost nothing. A few lines of ordinary code stopped every attack, and the write-up also shows what that costs.<br>
+**[Replay the attacks](https://plompee.github.io/projects/hijack/)** &nbsp;·&nbsp; [Code](https://github.com/plompee/hijack-bench)
 
-**Stack:** Python · FastAPI · SQLite · Pydantic · structured LLM outputs
+## More to try
 
-**[Code &amp; run it yourself →](https://github.com/plompee/ai-inbox)**
+- **[Talk to Jack](https://plompee.github.io/jack/)**, a voice receptionist that books, moves and cancels appointments. The booking rules live in code, so callers can't talk it out of them. [Earlier version](https://github.com/plompee/ai-receptionist)
+- **[Plomp Agent](https://plompee.github.io/plomp-agent/)**, a phone agent for tradespeople who can't pick up on the job. An early version, with no customers yet.
+- **[Ask the Handbook](https://github.com/plompee/ask-the-handbook)** answers questions about your documents and links every claim to the exact passage.
+- **[AI Inbox](https://github.com/plompee/ai-inbox)** sorts business email, flags what needs a person and drafts replies to approve.
+- **[NEXA Business](https://github.com/plompee/nexa-business)** runs sales, stock, staff and reports for a small business.
+- **In the browser:** [a neural network learning live](https://plompee.github.io/projects/neural-net.html), [four searches racing on one map](https://plompee.github.io/projects/pathfinding.html), [a call triage demo](https://plompee.github.io/projects/call-triage.html) and [an estate agency website](https://plompee.github.io/projects/estate-agency/).
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+## What I work with
 
-#### 📚 Ask the Handbook
-Chat with your own documents. Every claim in an answer links to the exact quoted passage, with document and page, and if it isn't in your files, it says so. Retrieval is a hand-written BM25 search, not a black box.
+**Languages:** Python, JavaScript, TypeScript, SQL<br>
+**AI:** PyTorch, voice agents, tool calling, RAG, vector search, evaluation<br>
+**Web and data:** FastAPI, Node.js, React, Three.js, SQLite, PostgreSQL<br>
+**Checked with:** pytest, Playwright, GitHub Actions
 
-**Stack:** Python · RAG · BM25 · PDF parsing · citations
-
-**[Code &amp; run it yourself →](https://github.com/plompee/ask-the-handbook)**
-
-</td>
-<td width="50%" valign="top">
-
-#### 📊 NEXA Business
-An all-in-one business operations SaaS: sales, inventory, orders, expenses, staff, customers, live analytics, CSV reports, and an AI assistant grounded in the business's own data.
-
-**Stack:** FastAPI · React · TypeScript · PostgreSQL · JWT roles · Playwright<br>
-**Tests:** 62 backend + 4 frontend + 6 end-to-end, all green
-
-**[Code →](https://github.com/plompee/nexa-business)**
-
-</td>
-</tr>
-</table>
-
-#### More you can try in the browser
-
-| Project | What it shows | |
-|---|---|---|
-| 🏠 **Estate Agency Website** | Search, filters, property pages and valuation forms on a real snapshot of the Apex27 Portal API | [▶ Demo](https://plompee.github.io/projects/estate-agency/) · [Code](https://github.com/plompee/estate-agency-website) |
-| 📞 **AI Call Triage** | The Apex27 call-routing system recreated: transcribe, score intent, route, in real time | [▶ Demo](https://plompee.github.io/projects/call-triage.html) · [Code](https://github.com/plompee/ai-call-triage) |
-| 🧠 **Neural Net Playground** | A real backprop network learning a decision boundary live, written from scratch with no ML libraries | [▶ Demo](https://plompee.github.io/projects/neural-net.html) · [Code](https://github.com/plompee/neural-net-playground) |
-| 🧭 **Pathfinding Race** | BFS, Dijkstra, A* and greedy search racing on one map | [▶ Demo](https://plompee.github.io/projects/pathfinding.html) |
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:ff3d00,50:ffb300,100:ff3d00&height=3" width="100%"/>
-
-### 🔥 Tech I work with
-
-<p>
-  <img src="https://skillicons.dev/icons?i=py,fastapi,nodejs,ts,js,react,html,css,postgres,sqlite,git,github&theme=dark" />
-</p>
-
-**AI &amp; agents:** Claude API · tool / function calling · RAG · structured outputs · Vapi voice agents · prompt design &amp; evaluation<br>
-**Tools:** Playwright · Google Apps Script · Gmail &amp; Calendar APIs
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:ff3d00,50:ffb300,100:ff3d00&height=3" width="100%"/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff3d00,50:ffb300,100:ff3d00&height=90&section=footer" width="100%"/>
+Before Kent I worked part-time as an AI Automation Assistant at Apex27, a real estate software company (January to June 2024), on AI that answers client emails and calls. I speak Ukrainian, English, Russian and Polish.
